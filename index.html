@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bảng Giá VPS | Hosting & Cloud Server</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #0f172a;
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    header {
+      background: rgba(15, 23, 42, 0.95);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #38bdf8;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #38bdf8;
+    }
+
+    .hero {
+      padding: 80px 0 60px;
+      text-align: center;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #cbd5e1;
+      max-width: 700px;
+      margin: auto;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: 0.3s;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: #38bdf8;
+      color: #0f172a;
+    }
+
+    .btn-primary:hover {
+      background: #0ea5e9;
+    }
+
+    .btn-secondary {
+      border: 1px solid #38bdf8;
+      color: #38bdf8;
+    }
+
+    .btn-secondary:hover {
+      background: #38bdf8;
+      color: #0f172a;
+    }
+
+    section {
+      padding: 70px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-title h2 {
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #94a3b8;
+    }
+
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: #1e293b;
+      border-radius: 16px;
+      padding: 30px 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: #38bdf8;
+    }
+
+    .card.popular {
+      border: 2px solid #38bdf8;
+      position: relative;
+    }
+
+    .badge {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: #38bdf8;
+      color: #0f172a;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .plan-name {
+      font-size: 24px;
+      margin-bottom: 10px;
+      color: #38bdf8;
+    }
+
+    .price {
+      font-size: 36px;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .price span {
+      font-size: 16px;
+      color: #94a3b8;
+      font-weight: normal;
+    }
+
+    .plan-desc {
+      color: #94a3b8;
+      margin-bottom: 20px;
+    }
+
+    .features {
+      list-style: none;
+      margin-bottom: 25px;
+    }
+
+    .features li {
+      margin-bottom: 12px;
+      color: #e2e8f0;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .features li::before {
+      content: "✔";
+      color: #22c55e;
+      position: absolute;
+      left: 0;
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #1e293b;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 16px;
+      text-align: center;
+    }
+
+    .comparison-table th {
+      background: #0f172a;
+      color: #38bdf8;
+    }
+
+    .comparison-table td {
+      color: #e2e8f0;
+    }
+
+    .reasons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .reason-box {
+      background: #1e293b;
+      padding: 25px;
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    .reason-box h3 {
+      margin-bottom: 10px;
+      color: #38bdf8;
+    }
+
+    .faq {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .faq-item {
+      background: #1e293b;
+      margin-bottom: 15px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      color: #fff;
+      text-align: left;
+      padding: 18px 20px;
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 20px 20px;
+      color: #cbd5e1;
+    }
+
+    footer {
+      background: #020617;
+      padding: 30px 0;
+      text-align: center;
+      color: #94a3b8;
+      margin-top: 40px;
+    }
+
+    @media(max-width: 768px) {
+      .hero h1 {
+        font-size: 30px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container navbar">
+      <div class="logo">VPS Arena</div>
+      <nav class="nav-links">
+        <a href="#pricing">Bảng giá</a>
+        <a href="#compare">So sánh</a>
+        <a href="#reasons">Lý do chọn</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Liên hệ</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Dịch Vụ VPS Tốc Độ Cao - Ổn Định - Giá Tốt</h1>
+      <p>
+        Cung cấp máy chủ ảo VPS phù hợp cho website, chạy tool, MMO, app và hệ thống doanh nghiệp.
+        Hạ tầng mạnh mẽ, uptime cao, hỗ trợ kỹ thuật nhanh chóng.
+      </p>
+      <div class="hero-buttons">
+        <a href="#pricing" class="btn btn-primary">Xem bảng giá</a>
+        <a href="#contact" class="btn btn-secondary">Liên hệ tư vấn</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <div class="section-title">
+        <h2>Bảng Giá VPS</h2>
+        <p>Lựa chọn gói phù hợp với nhu cầu của bạn</p>
+      </div>
+
+      <div class="pricing">
+        <div class="card">
+          <h3 class="plan-name">VPS Basic</h3>
+          <div class="price">199.000đ <span>/tháng</span></div>
+          <p class="plan-desc">Phù hợp website nhỏ, blog cá nhân</p>
+          <ul class="features">
+            <li>2 vCPU</li>
+            <li>2 GB RAM</li>
+            <li>40 GB SSD</li>
+            <li>1 TB Bandwidth</li>
+            <li>IP riêng</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary">Mua ngay</a>
+        </div>
+
+        <div class="card popular">
+          <div class="badge">Phổ biến</div>
+          <h3 class="plan-name">VPS Pro</h3>
+          <div class="price">399.000đ <span>/tháng</span></div>
+          <p class="plan-desc">Phù hợp MMO, chạy tool, web traffic vừa</p>
+          <ul class="features">
+            <li>4 vCPU</li>
+            <li>8 GB RAM</li>
+            <li>100 GB SSD</li>
+            <li>3 TB Bandwidth</li>
+            <li>IP riêng</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary">Mua ngay</a>
+        </div>
+
+        <div class="card">
+          <h3 class="plan-name">VPS Business</h3>
+          <div class="price">699.000đ <span>/tháng</span></div>
+          <p class="plan-desc">Phù hợp doanh nghiệp, hệ thống lớn</p>
+          <ul class="features">
+            <li>8 vCPU</li>
+            <li>16 GB RAM</li>
+            <li>200 GB SSD</li>
+            <li>5 TB Bandwidth</li>
+            <li>IP riêng</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary">Mua ngay</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="container">
+      <div class="section-title">
+        <h2>So Sánh Các Gói</h2>
+        <p>Chi tiết cấu hình để bạn dễ lựa chọn</p>
+      </div>
+
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Thông số</th>
+            <th>Basic</th>
+            <th>Pro</th>
+            <th>Business</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>vCPU</td>
+            <td>2</td>
+            <td>4</td>
+            <td>8</td>
+          </tr>
+          <tr>
+            <td>RAM</td>
+            <td>2 GB</td>
+            <td>8 GB</td>
+            <td>16 GB</td>
+          </tr>
+          <tr>
+            <td>SSD</td>
+            <td>40 GB</td>
+            <td>100 GB</td>
+            <td>200 GB</td>
+          </tr>
+          <tr>
+            <td>Băng thông</td>
+            <td>1 TB</td>
+            <td>3 TB</td>
+            <td>5 TB</td>
+          </tr>
+          <tr>
+            <td>IP riêng</td>
+            <td>Có</td>
+            <td>Có</td>
+            <td>Có</td>
+          </tr>
+          <tr>
+            <td>Hỗ trợ kỹ thuật</td>
+            <td>24/7</td>
+            <td>24/7</td>
+            <td>Ưu tiên</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="reasons">
+    <div class="container">
+      <div class="section-title">
+        <h2>Vì Sao Nên Chọn Chúng Tôi?</h2>
+        <p>Cam kết chất lượng và hỗ trợ tận tâm</p>
+      </div>
+
+      <div class="reasons">
+        <div class="reason-box">
+          <h3>Hiệu năng cao</h3>
+          <p>Hạ tầng máy chủ mạnh mẽ, SSD tốc độ cao, hoạt động ổn định.</p>
+        </div>
+        <div class="reason-box">
+          <h3>Uptime ổn định</h3>
+          <p>Giám sát 24/7, đảm bảo hệ thống hoạt động liên tục.</p>
+        </div>
+        <div class="reason-box">
+          <h3>Hỗ trợ nhanh</h3>
+          <p>Đội ngũ kỹ thuật phản hồi nhanh chóng khi khách cần hỗ trợ.</p>
+        </div>
+        <div class="reason-box">
+          <h3>Giá hợp lý</h3>
+          <p>Nhiều gói giá tốt, phù hợp cá nhân, MMO và doanh nghiệp.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-title">
+        <h2>Câu Hỏi Thường Gặp</h2>
+        <p>Giải đáp nhanh các thắc mắc phổ biến</p>
+      </div>
+
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-question">VPS có cài sẵn Windows/Linux không?</button>
+          <div class="faq-answer">Có, bạn có thể lựa chọn hệ điều hành theo nhu cầu khi đăng ký.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Có hỗ trợ cài phần mềm không?</button>
+          <div class="faq-answer">Chúng tôi hỗ trợ cơ bản việc cài đặt và cấu hình ban đầu cho khách hàng.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Có backup dữ liệu không?</button>
+          <div class="faq-answer">Tùy gói dịch vụ, bạn có thể đăng ký thêm giải pháp backup định kỳ.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-title">
+        <h2>Liên Hệ Đăng Ký</h2>
+        <p>Để lại thông tin hoặc liên hệ trực tiếp để được tư vấn</p>
+      </div>
+
+      <div style="text-align:center;">
+        <p>Email: support@vpsarena.vn</p>
+        <p>Zalo: 0123 456 789</p>
+        <p>Telegram: @vpsarena</p>
+        <br>
+        <a href="mailto:support@vpsarena.vn" class="btn btn-primary">Gửi email</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © 2026 VPS Arena. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    const questions = document.querySelectorAll('.faq-question');
+    questions.forEach((q) => {
+      q.addEventListener('click', () => {
+        const answer = q.nextElementSibling;
+        answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
+      });
+    });
+  </script>
+
+</body>
+</html>
